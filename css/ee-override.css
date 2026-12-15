@@ -1,0 +1,230 @@
+/* ==========================================================================
+   EE Portfolio Theme Override — Precision Hardware & Systems Aesthetic
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --ee-bg: #f8fafc;
+  --ee-surface: #ffffff;
+  --ee-sidebar: #0b1120;
+  --ee-ink: #0f172a;
+  --ee-muted: #475569;
+  --ee-accent: #0284c7;      /* Oscilloscope Cyan-Blue */
+  --ee-accent-hover: #0369a1;
+  --ee-signal: #10b981;      /* PCB / Power-Good Green */
+  --ee-border: #e2e8f0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--ee-bg);
+  color: var(--ee-ink);
+  line-height: 1.65;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ee-ink);
+}
+
+/* Technical Monospace Metadata (Dates, Tech Stacks, Location) */
+.location,
+.timeline .time,
+.logo-subtitle,
+.copyright {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+}
+
+/* Sidebar Navigation */
+header.desktop-header-1,
+header.mobile-header-1 {
+  background-color: var(--ee-sidebar);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+header.desktop-header-1 .vertical-menu li a {
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+header.desktop-header-1 .vertical-menu li a:hover,
+header.desktop-header-1 .vertical-menu li.active a {
+  color: #38bdf8;
+}
+
+/* Hero Section — Blueprint / Schematic Grid */
+section.home {
+  background-color: var(--ee-sidebar);
+  background-image:
+    radial-gradient(rgba(56, 189, 248, 0.14) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 28px 28px, 140px 140px, 140px 140px;
+}
+
+/* Hide playful cartoon parallax shapes */
+section.home .parallax {
+  display: none !important;
+}
+
+section.home .intro h1 {
+  font-size: 2.75rem;
+  letter-spacing: -0.03em;
+}
+
+section.home .location {
+  display: inline-block;
+  color: var(--ee-signal);
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 189, 129, 0.3);
+  padding: 3px 12px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+section.home .text-rotating {
+  color: #cbd5e1;
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+/* Section Headings with Technical Accent Bar */
+.section-title {
+  font-size: 1.85rem;
+  position: relative;
+  padding-bottom: 12px;
+}
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 48px;
+  height: 3px;
+  background: var(--ee-accent);
+  border-radius: 2px;
+}
+
+/* Crisp Architectural Cards instead of soft blobs */
+.rounded.bg-white,
+.timeline.bg-white,
+.service-box {
+  border-radius: 8px !important;
+  border: 1px solid var(--ee-border);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.service-box:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1) !important;
+}
+
+/* Headshot Framing */
+img.headshot {
+  border-radius: 8px;
+  border: 2px solid var(--ee-border);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+}
+
+/* Buttons */
+.btn-default {
+  background: var(--ee-accent);
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 12px 26px;
+  letter-spacing: 0.01em;
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);
+  transition: all 0.2s ease;
+}
+
+.btn-default:hover {
+  background: var(--ee-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35);
+}
+
+/* Timeline Precision Lines & Nodes */
+.timeline span.line {
+  background: var(--ee-border);
+  width: 2px;
+}
+
+.timeline .timeline-container::after {
+  background: var(--ee-surface);
+  border: 2px solid var(--ee-accent);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+
+.timeline .content .time {
+  color: var(--ee-accent);
+  font-weight: 600;
+}
+
+.timeline .content h4 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ee-muted);
+  margin-bottom: 10px;
+}
+
+.timeline .content h6 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  color: var(--ee-ink);
+  margin-top: 12px;
+  margin-bottom: 4px;
+}
+
+/* Uniform Supporting Tooling Tiles */
+.client-item {
+  background: var(--ee-surface);
+  border: 1px solid var(--ee-border);
+  border-radius: 8px;
+  padding: 18px 12px;
+  margin-bottom: 20px;
+  text-align: center;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.client-item:hover {
+  border-color: var(--ee-accent);
+  transform: translateY(-2px);
+}
+
+.client-item .inner {
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.client-item img {
+  max-height: 44px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Contact Form Inputs */
+.form-control {
+  border-radius: 6px;
+  border: 1px solid var(--ee-border);
+  background-color: var(--ee-surface);
+  font-size: 0.95rem;
+  padding: 12px 16px;
+}
+
+.form-control:focus {
+  border-color: var(--ee-accent);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
