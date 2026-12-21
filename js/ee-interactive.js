@@ -160,4 +160,3 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
-EOF
