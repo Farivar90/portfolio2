@@ -414,3 +414,55 @@ section.home .container {
 .diag-readout .ok {
   color: #10b981;
 }
+/* ==========================================================================
+   Sidebar Polish — Alignment, Unified Colors & Sleek Scrollbar
+   ========================================================================== */
+
+/* 1. Keep menu icons & text aligned on one clean row */
+header.desktop-header-1 .vertical-menu li a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  font-size: 0.9rem;
+  color: #cbd5e1 !important;
+}
+
+/* 2. Unify icon & active link colors to cyan (remove leftover yellow) */
+header.desktop-header-1 .vertical-menu li a i {
+  color: #64748b !important;
+  margin-right: 0 !important;
+  transition: color 0.2s ease;
+}
+
+header.desktop-header-1 .vertical-menu li a:hover,
+header.desktop-header-1 .vertical-menu li a.active,
+header.desktop-header-1 .vertical-menu li.active a,
+header.desktop-header-1 .vertical-menu li a:hover i,
+header.desktop-header-1 .vertical-menu li a.active i,
+header.desktop-header-1 .vertical-menu li.active a i {
+  color: #38bdf8 !important;
+}
+
+/* 3. Replace harsh grey sidebar scrollbar with a subtle dark one */
+header.desktop-header-1 {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
+}
+
+header.desktop-header-1::-webkit-scrollbar {
+  width: 5px;
+}
+
+header.desktop-header-1::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+header.desktop-header-1::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.25);
+  border-radius: 3px;
+}
+
+header.desktop-header-1::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(56, 189, 248, 0.5);
+}
