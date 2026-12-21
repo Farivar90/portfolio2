@@ -466,3 +466,30 @@ header.desktop-header-1::-webkit-scrollbar-thumb {
 header.desktop-header-1::-webkit-scrollbar-thumb:hover {
   background-color: rgba(56, 189, 248, 0.5);
 }
+
+/* Keep hero content and scroll icon stacked with zero overlap */
+section.home {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px 28px !important;
+}
+
+section.home .intro {
+  padding-bottom: 12px;
+}
+
+section.home .scope-controls {
+  margin-top: 20px;
+}
+
+section.home .scroll-down {
+  position: relative !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  transform: none !important;
+  margin-top: 28px;
+  z-index: 3;
+}
